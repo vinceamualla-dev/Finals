@@ -1,4 +1,4 @@
-import { products } from "./data.js";
+import { products } from "./data.js"; 
 
 let cart = [];
 
@@ -18,18 +18,23 @@ const changeQty = (name, amount) => {
     item.quantity += amount;
     if (item.quantity <= 0) {
       removeFromCart(cart.indexOf(item));
-      return;
+      return; 
     }
   }
   renderCart();
 };
 
 const removeFromCart = (index) => {
+  
+  if (index === -1 || !cart[index]) return;
+
   const name = cart[index].productName;
   cart.splice(index, 1);
   
+
   const pIdx = products.findIndex(p => p.productName === name);
   const btns = document.querySelectorAll(".add-button");
+  
   if (btns[pIdx]) {
     btns[pIdx].innerText = "Add to Cart";
     btns[pIdx].disabled = false;
@@ -41,6 +46,7 @@ const renderCart = () => {
   const cartDisplay = document.querySelector(".cart-display");
   const totalDisplay = document.querySelector(".total-price");
   const counterDisplay = document.querySelector(".cart-quantity");
+  
   
   let totalUnits = cart.reduce((acc, item) => acc + item.quantity, 0);
   counterDisplay.innerText = Cart: ${totalUnits} items;
@@ -72,6 +78,7 @@ const renderCart = () => {
   cartDisplay.innerHTML = html;
   totalDisplay.innerText = grandTotal;
 
+  
   cartDisplay.querySelectorAll(".qty-btn").forEach(btn => {
     btn.onclick = () => changeQty(btn.dataset.name, parseInt(btn.dataset.amt));
   });
@@ -82,7 +89,8 @@ const renderCart = () => {
 };
 
 document.querySelector(".clear-cart").onclick = () => {
-  cart = [];
+  cart = []
+  
   document.querySelectorAll(".add-button").forEach(b => {
     b.innerText = "Add to Cart";
     b.disabled = false;
