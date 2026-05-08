@@ -1,0 +1,90 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+    background-color: lightyellow;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.product-parent {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    flex: 3;
+    max-width: 650px;
+}
+
+.product-container {
+    border: 1px solid blue;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    width: 180px;
+    background: white;
+}
+
+.product-img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.product-name {
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.add-button {
+    border: none;
+    background-color: antiquewhite;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.add-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.cart-section {
+    flex: 1;
+    border: 2px solid blue;
+    padding: 15px;
+    border-radius: 12px;
+    background: floralwhite;
+    min-width: 250px;
+}
+
+.cart-item {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+.cart-item-btns {
+    margin-top: 5px;
+    display: flex;
+    gap: 5px;
+}
+
+.cart-item button {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.total-price {
+    font-weight: bold;
+}
