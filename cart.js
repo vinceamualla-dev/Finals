@@ -49,7 +49,7 @@ const renderCart = () => {
   
   
   let totalUnits = cart.reduce((acc, item) => acc + item.quantity, 0);
-  counterDisplay.innerText = Cart: ${totalUnits} items;
+  counterDisplay.innerText = `Cart: ${totalUnits} items;
 
   if (cart.length === 0) {
     cartDisplay.innerHTML = '<p>Your cart is empty.</p>';
@@ -58,7 +58,7 @@ const renderCart = () => {
   }
 
   let html = "";
-  let grandTotal = 0;
+  let grandTotal = 0;`
 
   cart.forEach((item, index) => {
     let subtotal = item.price * item.quantity;
