@@ -46,19 +46,18 @@ const renderCart = () => {
   const cartDisplay = document.querySelector(".cart-display");
   const totalDisplay = document.querySelector(".total-price");
   const counterDisplay = document.querySelector(".cart-quantity");
-  
-  
+
   let totalUnits = cart.reduce((acc, item) => acc + item.quantity, 0);
-  counterDisplay.innerText = `Cart: ${totalUnits} items;
+  counterDisplay.innerText = `Cart: ${totalUnits} items`;
 
   if (cart.length === 0) {
     cartDisplay.innerHTML = '<p>Your cart is empty.</p>';
-    totalDisplay.innerText = "0";
+    totalDisplay.innerText = '0.00';
     return;
   }
 
   let html = "";
-  let grandTotal = 0;`
+  let grandTotal = 0;
 
   cart.forEach((item, index) => {
     let subtotal = item.price * item.quantity;
@@ -81,7 +80,7 @@ const renderCart = () => {
   
   cartDisplay.querySelectorAll(".qty-btn").forEach(btn => {
     btn.onclick = () => changeQty(btn.dataset.name, parseInt(btn.dataset.amt));
-  });
+    });
 
   cartDisplay.querySelectorAll(".remove-btn").forEach(btn => {
     btn.onclick = () => removeFromCart(parseInt(btn.dataset.index));
